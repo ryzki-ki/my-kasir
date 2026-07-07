@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Precision Retail - Mobile POS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bec8cd",
+                    "surface-tint": "#006781",
+                    "on-background": "#191c1e",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "on-surface-variant": "#3f484c",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary": "#005b6b",
+                    "on-primary-fixed": "#001f29",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#caf3ff",
+                    "on-secondary-fixed": "#001f29",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed": "#baeaff",
+                    "secondary-fixed-dim": "#91cfea",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-tertiary-fixed": "#001f26",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#a5e3fe",
+                    "inverse-surface": "#2d3133",
+                    "tertiary-container": "#007589",
+                    "on-secondary-container": "#22667e",
+                    "primary": "#005a71",
+                    "primary-fixed-dim": "#81d1f0",
+                    "background": "#f7f9fb",
+                    "secondary": "#21667d",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary-fixed": "#acedff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "outline": "#6f787d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#d3f1ff",
+                    "primary-container": "#0e7490",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#b9eaff",
+                    "inverse-primary": "#81d1f0",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#004d62"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "md": "16px",
+                    "touch-target": "48px",
+                    "xs": "4px",
+                    "sidebar-width": "380px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "numpad": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "price-display": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "numpad": ["24px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "price-display": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            font-variation-settings: 'FILL' 1;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bec8cd;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim flex items-center justify-between px-lg h-touch-target w-full docked full-width top-0 border-b border-outline-variant dark:border-outline z-40">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="storefront">storefront</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Precision Retail</h1>
+</div>
+<button class="w-touch-target h-touch-target flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<!-- Search and Category Section -->
+<div class="p-md space-y-md sticky top-0 bg-background z-30">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline" data-icon="search">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto no-scrollbar pb-xs">
+<button class="category-chip whitespace-nowrap px-lg py-xs rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md" onclick="filterCategory('All')">All</button>
+<button class="category-chip whitespace-nowrap px-lg py-xs rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="filterCategory('Snacks')">Snacks</button>
+<button class="category-chip whitespace-nowrap px-lg py-xs rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="filterCategory('Drinks')">Drinks</button>
+<button class="category-chip whitespace-nowrap px-lg py-xs rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="filterCategory('Food')">Food</button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="px-md grid grid-cols-2 gap-md" id="productGrid">
+<!-- Dynamic Injection -->
+</div>
+</main>
+<!-- Floating Cart Trigger -->
+<div class="fixed bottom-24 right-md z-40 transition-transform duration-300 transform scale-100" id="cartFAB">
+<button class="bg-primary hover:bg-surface-tint text-white h-[56px] px-lg rounded-xl shadow-lg flex items-center gap-md active:scale-95 duration-200" onclick="toggleCart()">
+<div class="relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-error text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold" id="cartBadge">0</span>
+</div>
+<div class="text-left">
+<p class="text-[10px] uppercase font-bold opacity-80 leading-none">View Cart</p>
+<p class="font-label-md text-label-md" id="fabTotal">Rp 0</p>
+</div>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-md bg-surface-container dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-lg">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-md py-xs active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="point_of_sale" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-label-md text-label-md">Cashier</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</button>
+</nav>
+<!-- Cart Drawer Overlay -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] translate-y-full transition-transform duration-500 flex flex-col justify-end" id="cartDrawer">
+<div class="bg-surface-container-lowest rounded-t-xl h-[751px] flex flex-col shadow-2xl">
+<!-- Drawer Header -->
+<div class="p-md flex items-center justify-between border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-primary">Transaction Detail</h2>
+<button class="w-touch-target h-touch-target flex items-center justify-center" onclick="toggleCart()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Cart Items List -->
+<div class="flex-1 overflow-y-auto p-md space-y-md" id="cartItems">
+<!-- Dynamic Items -->
+</div>
+<!-- Summary & Footer -->
+<div class="p-lg bg-surface-container-low border-t border-outline-variant space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface-variant">Total Payment</span>
+<span class="font-headline-md text-headline-md text-primary font-bold" id="grandTotal">Rp 0</span>
+</div>
+<button class="w-full bg-primary hover:bg-surface-tint text-on-primary py-md rounded-lg font-headline-sm active:scale-[0.98] transition-transform" onclick="openPaymentModal()">
+                    Bayar
+                </button>
+</div>
+</div>
+</div>
+<!-- Payment Modal -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-md z-[70] hidden items-center justify-center p-lg" id="paymentModal">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-xl overflow-hidden shadow-2xl flex flex-col">
+<div class="p-lg space-y-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Checkout</h3>
+<button class="material-symbols-outlined text-outline" data-icon="close" onclick="closePaymentModal()">close</button>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Total Tagihan</label>
+<div class="font-price-display text-price-display text-primary" id="billingAmount">Rp 0</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Uang Bayar (Rp)</label>
+<input class="w-full font-numpad text-numpad p-md bg-surface-container-low border-2 border-outline-variant rounded-lg focus:border-primary outline-none transition-all" id="cashInput" oninput="calculateChange()" placeholder="0" type="number"/>
+</div>
+<div class="p-md rounded-lg bg-secondary-container/30 flex justify-between items-center">
+<span class="font-body-md text-secondary">Kembalian</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold" id="changeAmount">Rp 0</span>
+</div>
+<div class="text-error font-body-sm text-center hidden" id="paymentError">Uang tidak mencukupi</div>
+<button class="w-full bg-primary hover:bg-surface-tint text-on-primary py-lg rounded-xl font-headline-sm opacity-50 cursor-not-allowed" disabled="" id="finalizeBtn" onclick="processSuccess()">
+                    Konfirmasi Pembayaran
+                </button>
+</div>
+</div>
+</div>
+<!-- Success Feedback Overlay -->
+<div class="fixed inset-0 z-[100] bg-primary flex flex-col items-center justify-center text-on-primary hidden opacity-0 transition-opacity duration-500" id="successOverlay">
+<span class="material-symbols-outlined text-[120px] mb-lg" data-icon="check_circle">check_circle</span>
+<h2 class="font-headline-lg text-headline-lg mb-sm">Transaksi Berhasil</h2>
+<p class="font-body-lg text-body-lg opacity-80 mb-xl">Struk sedang dicetak...</p>
+<button class="px-xl py-md bg-white text-primary rounded-full font-bold" onclick="resetApp()">Kembali ke Kasir</button>
+</div>
+<script>
+        const products = [
+            { id: 1, name: "Aqua 600ml", price: 5000, stock: 45, category: "Drinks", image: "placeholder" },
+            { id: 2, name: "Indomie Goreng", price: 3500, stock: 120, category: "Food", image: "placeholder" },
+            { id: 3, name: "Chitato Sapi Panggang", price: 12500, stock: 24, category: "Snacks", image: "placeholder" },
+            { id: 4, name: "Coca Cola 330ml", price: 8000, stock: 50, category: "Drinks", image: "placeholder" },
+            { id: 5, name: "Oreo Original", price: 9000, stock: 8, category: "Snacks", image: "placeholder" },
+            { id: 6, name: "Kopi Kenangan", price: 22000, stock: 15, category: "Drinks", image: "placeholder" },
+            { id: 7, name: "Roti Sisir Premium", price: 15000, stock: 12, category: "Food", image: "placeholder" },
+            { id: 8, name: "Teh Botol Sosro", price: 6000, stock: 80, category: "Drinks", image: "placeholder" }
+        ];
+
+        let cart = [];
+        let totalAmount = 0;
+
+        function initProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div onclick="addToCart(${p.id})" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden active:scale-95 active:border-primary transition-all flex flex-col cursor-pointer shadow-sm">
+                    <div class="h-32 bg-surface-container-low overflow-hidden relative">
+                        <img src="${p.image}" data-alt="High-quality professional commercial product photography of ${p.name} on a clean minimalist light gray background with soft studio lighting. Corporate retail aesthetic, sharp focus, vibrant colors, premium branding." class="w-full h-full object-cover">
+                        ${p.stock < 10 ? `<span class="absolute top-2 right-2 bg-error-container text-on-error-container text-[10px] px-2 py-0.5 rounded-full font-bold">LOW STOCK</span>` : ''}
+                    </div>
+                    <div class="p-md flex flex-col flex-1 justify-between gap-xs">
+                        <p class="font-body-md text-on-surface line-clamp-2">${p.name}</p>
+                        <div class="flex justify-between items-end mt-sm">
+                            <span class="text-[10px] text-on-surface-variant uppercase">Stock: ${p.stock}</span>
+                            <span class="font-label-md text-label-md text-primary font-bold">Rp ${p.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+                chip.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                if (chip.innerText === cat) {
+                    chip.classList.add('bg-primary-container', 'text-on-primary-fixed');
+                    chip.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                }
+            });
+            // Filtering logic would go here
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            renderCart();
+            animateFAB();
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            cartItems.innerHTML = cart.length === 0 
+                ? `<div class="flex flex-col items-center justify-center h-full text-outline gap-md opacity-50">
+                    <span class="material-symbols-outlined text-[64px]" data-icon="shopping_basket">shopping_basket</span>
+                    <p class="font-body-lg">Cart is empty</p>
+                   </div>`
+                : cart.map(item => `
+                <div class="flex items-center gap-md p-sm bg-surface-container-lowest border border-outline-variant rounded-lg">
+                    <div class="w-16 h-16 rounded-lg bg-surface-container-low overflow-hidden">
+                        <img src="placeholder" data-alt="Detail shot of ${item.name} packaging, high definition retail environment." class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-body-md text-on-surface">${item.name}</h4>
+                        <p class="font-label-md text-label-md text-primary">Rp ${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <div class="flex items-center gap-sm bg-surface-container-high rounded-lg p-xs">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-8 h-8 flex items-center justify-center text-primary font-bold">-</button>
+                        <span class="font-numpad text-sm w-4 text-center">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-8 h-8 flex items-center justify-center text-primary font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('grandTotal').innerText = `Rp ${totalAmount.toLocaleString()}`;
+            document.getElementById('fabTotal').innerText = `Rp ${totalAmount.toLocaleString()}`;
+            document.getElementById('cartBadge').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('billingAmount').innerText = `Rp ${totalAmount.toLocaleString()}`;
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.toggle('translate-y-full');
+        }
+
+        function animateFAB() {
+            const fab = document.getElementById('cartFAB');
+            fab.classList.add('scale-110');
+            setTimeout(() => fab.classList.remove('scale-110'), 150);
+        }
+
+        function openPaymentModal() {
+            if (cart.length === 0) return;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function calculateChange() {
+            const cash = parseInt(document.getElementById('cashInput').value) || 0;
+            const change = cash - totalAmount;
+            const changeDisplay = document.getElementById('changeAmount');
+            const error = document.getElementById('paymentError');
+            const finalizeBtn = document.getElementById('finalizeBtn');
+
+            if (cash > 0) {
+                changeDisplay.innerText = `Rp ${Math.max(0, change).toLocaleString()}`;
+                if (change >= 0) {
+                    error.classList.add('hidden');
+                    finalizeBtn.disabled = false;
+                    finalizeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    error.classList.remove('hidden');
+                    finalizeBtn.disabled = true;
+                    finalizeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                changeDisplay.innerText = `Rp 0`;
+                finalizeBtn.disabled = true;
+                finalizeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function processSuccess() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        function resetApp() {
+            cart = [];
+            totalAmount = 0;
+            document.getElementById('cashInput').value = '';
+            renderCart();
+            closePaymentModal();
+            toggleCart();
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 500);
+        }
+
+        window.onload = initProducts;
+    </script>
+</body></html>

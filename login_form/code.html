@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Precision Retail - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#a5e3fe",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "secondary-fixed": "#baeaff",
+                    "primary": "#005a71",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "on-background": "#191c1e",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#caf3ff",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006781",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-tertiary-fixed": "#001f26",
+                    "tertiary-container": "#007589",
+                    "surface": "#f7f9fb",
+                    "background": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#001f29",
+                    "secondary-fixed-dim": "#91cfea",
+                    "primary-fixed-dim": "#81d1f0",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "tertiary": "#005b6b",
+                    "on-primary-fixed-variant": "#004d62",
+                    "primary-fixed": "#b9eaff",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed": "#001f29",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#21667d",
+                    "inverse-primary": "#81d1f0",
+                    "outline": "#6f787d",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#0e7490",
+                    "on-surface-variant": "#3f484c",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#22667e",
+                    "tertiary-fixed": "#acedff",
+                    "outline-variant": "#bec8cd",
+                    "surface-container-low": "#f2f4f6",
+                    "on-surface": "#191c1e",
+                    "on-primary-container": "#d3f1ff",
+                    "surface-container-high": "#e6e8ea",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "touch-target": "48px",
+                    "sidebar-width": "380px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "numpad": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "price-display": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "numpad": ["24px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "price-display": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .login-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Anchor (Non-Interactive/Branding) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-gutter py-md bg-surface">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="terminal">terminal</span>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Precision Retail</h1>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center px-gutter pt-24 pb-12">
+<!-- Abstract Background Element -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-50">
+
+</div>
+<div class="relative z-10 w-full max-w-[440px]">
+<!-- Login Card -->
+<div class="bg-surface-container-lowest login-card p-xl rounded-xl space-y-lg">
+<!-- Welcome Header -->
+<div class="text-center space-y-base">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Selamat Datang</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Silakan masuk ke akun POS Anda</p>
+</div>
+<!-- Form Section -->
+<form class="space-y-md" onsubmit="event.preventDefault();">
+<!-- Username/Email Field -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs" for="username">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_circle">account_circle</span>
+                            Username atau Email
+                        </label>
+<div class="relative">
+<input class="w-full h-touch-target px-md rounded-lg border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="username" placeholder="Masukkan username" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-base">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs" for="password">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+                                Password
+                            </label>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Lupa Password?</a>
+</div>
+<div class="relative">
+<input class="w-full h-touch-target px-md rounded-lg border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" data-icon="visibility" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full h-touch-target bg-primary text-on-primary rounded-lg font-headline-sm text-headline-sm hover:brightness-110 active:scale-95 transition-all duration-150 shadow-md flex items-center justify-center gap-sm" type="submit">
+                        Masuk
+                        <span class="material-symbols-outlined" data-icon="login">login</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative py-base">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-surface-container-lowest px-md text-on-surface-variant font-label-md">Atau</span>
+</div>
+</div>
+<!-- Footer Support Link -->
+<div class="text-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-xs group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform" data-icon="help_outline">help_outline</span>
+                        Hubungi Support
+                    </a>
+</div>
+</div>
+<!-- Version Tag -->
+<div class="mt-lg text-center">
+<p class="font-label-md text-label-md text-outline-variant">v2.4.0 Build 2023.11</p>
+</div>
+</div>
+</main>
+<!-- Visual Accent: Bottom Decor -->
+<div class="fixed bottom-0 left-0 w-full p-lg flex justify-between items-end pointer-events-none">
+<div class="w-32 h-32 rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="w-48 h-48 rounded-full bg-primary-container/10 blur-3xl"></div>
+</div>
+<!-- Script for Micro-interactions -->
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = 'visibility';
+            }
+        }
+
+        // Add ripple-like effect on button click
+        const btn = document.querySelector('button[type="submit"]');
+        btn.addEventListener('mousedown', () => {
+            btn.classList.add('scale-95');
+        });
+        btn.addEventListener('mouseup', () => {
+            btn.classList.remove('scale-95');
+        });
+    </script>
+</body></html>

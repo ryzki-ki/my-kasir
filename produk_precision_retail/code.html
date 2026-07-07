@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Precision Retail - Manajemen Produk</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bec8cd",
+                    "surface-tint": "#006781",
+                    "on-background": "#191c1e",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "on-surface-variant": "#3f484c",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary": "#005b6b",
+                    "on-primary-fixed": "#001f29",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#caf3ff",
+                    "on-secondary-fixed": "#001f29",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed": "#baeaff",
+                    "secondary-fixed-dim": "#91cfea",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-tertiary-fixed": "#001f26",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#a5e3fe",
+                    "inverse-surface": "#2d3133",
+                    "tertiary-container": "#007589",
+                    "on-secondary-container": "#22667e",
+                    "primary": "#005a71",
+                    "primary-fixed-dim": "#81d1f0",
+                    "background": "#f7f9fb",
+                    "secondary": "#21667d",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary-fixed": "#acedff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "outline": "#6f787d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#d3f1ff",
+                    "primary-container": "#0e7490",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#b9eaff",
+                    "inverse-primary": "#81d1f0",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#004d62"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "md": "16px",
+                    "touch-target": "48px",
+                    "xs": "4px",
+                    "sidebar-width": "380px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "numpad": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "price-display": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "numpad": ["24px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "price-display": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-overlay {
+            background-color: rgba(25, 28, 30, 0.4);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md overflow-x-hidden selection:bg-secondary-container">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex items-center justify-between px-lg h-touch-target">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="storefront">storefront</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Manajemen Produk</h1>
+</div>
+<button class="hover:bg-surface-container-high transition-colors p-xs rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-md min-h-screen max-w-4xl mx-auto">
+<!-- Action Header -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<p class="font-body-sm text-on-surface-variant">Total 24 Item Produk</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md shadow-md active:scale-95 transition-transform" onclick="openModal()">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                TAMBAH PRODUK
+            </button>
+</div>
+<!-- Product List -->
+<div class="space-y-sm">
+<!-- Product Item 1: Low Stock -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md hover:bg-surface-container transition-colors fade-in" style="animation-delay: 0.05s">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm truncate">Kopi Arabika 250g</h3>
+<div class="flex items-center gap-md mt-xs">
+<span class="font-label-md text-label-md text-primary">Rp 85.000</span>
+<div class="flex items-center gap-xs bg-error-container text-on-error-container px-sm py-[2px] rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-md text-[12px] font-bold">Stok: 5</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all active:scale-90" onclick="openModal('Kopi Arabika 250g', 85000, 5)">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Product Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md hover:bg-surface-container transition-colors fade-in" style="animation-delay: 0.1s">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm truncate">Susu Oat Barista</h3>
+<div class="flex items-center gap-md mt-xs">
+<span class="font-label-md text-label-md text-primary">Rp 42.500</span>
+<div class="flex items-center gap-xs bg-secondary-container text-on-secondary-container px-sm py-[2px] rounded-full">
+<span class="font-label-md text-[12px] font-bold">Stok: 42</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Product Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md hover:bg-surface-container transition-colors fade-in" style="animation-delay: 0.15s">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm truncate">Paper Filter V60</h3>
+<div class="flex items-center gap-md mt-xs">
+<span class="font-label-md text-label-md text-primary">Rp 65.000</span>
+<div class="flex items-center gap-xs bg-secondary-container text-on-secondary-container px-sm py-[2px] rounded-full">
+<span class="font-label-md text-[12px] font-bold">Stok: 120</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Product Item 4: Critical Stock -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md hover:bg-surface-container transition-colors fade-in" style="animation-delay: 0.2s">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm truncate">Bubuk Cokelat Premium</h3>
+<div class="flex items-center gap-md mt-xs">
+<span class="font-label-md text-label-md text-primary">Rp 120.000</span>
+<div class="flex items-center gap-xs bg-error text-on-error px-sm py-[2px] rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-md text-[12px] font-bold">Stok: 1</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Product Item 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-md hover:bg-surface-container transition-colors fade-in" style="animation-delay: 0.25s">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm truncate">Sirup Karamel 750ml</h3>
+<div class="flex items-center gap-md mt-xs">
+<span class="font-label-md text-label-md text-primary">Rp 98.000</span>
+<div class="flex items-center gap-xs bg-secondary-container text-on-secondary-container px-sm py-[2px] rounded-full">
+<span class="font-label-md text-[12px] font-bold">Stok: 18</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-sm text-error hover:bg-error-container rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Add/Edit Product Modal -->
+<div class="fixed inset-0 z-50 modal-overlay flex items-end justify-center invisible opacity-0 transition-all duration-300" id="productModal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-t-xl p-lg shadow-2xl transform translate-y-full transition-transform duration-300" id="modalContent">
+<div class="flex items-center justify-between mb-xl">
+<h2 class="font-headline-md text-headline-md" id="modalTitle">Tambah Produk Baru</h2>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-high rounded-full" onclick="closeModal()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-md" onsubmit="event.preventDefault(); closeModal();">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Nama Produk</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-primary rounded-lg p-md text-body-md" id="inputName" placeholder="Contoh: Kopi Espresso" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Harga (Rp)</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-primary rounded-lg p-md text-body-md" id="inputPrice" placeholder="0" type="number"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Jumlah Stok</label>
+<input class="w-full bg-surface-container border-none focus:ring-2 focus:ring-primary rounded-lg p-md text-body-md" id="inputStock" placeholder="0" type="number"/>
+</div>
+</div>
+<div class="pt-lg">
+<button class="w-full bg-primary text-on-primary py-md rounded-full font-headline-sm text-headline-sm shadow-lg active:scale-95 transition-transform" type="submit">
+                        Simpan Perubahan
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-lg flex justify-around items-center h-20 pb-safe px-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-label-md">Cashier</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+</nav>
+<script>
+        const modal = document.getElementById('productModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalTitle = document.getElementById('modalTitle');
+        const inputName = document.getElementById('inputName');
+        const inputPrice = document.getElementById('inputPrice');
+        const inputStock = document.getElementById('inputStock');
+
+        function openModal(name = '', price = '', stock = '') {
+            if (name) {
+                modalTitle.textContent = 'Edit Produk';
+                inputName.value = name;
+                inputPrice.value = price;
+                inputStock.value = stock;
+            } else {
+                modalTitle.textContent = 'Tambah Produk Baru';
+                inputName.value = '';
+                inputPrice.value = '';
+                inputStock.value = '';
+            }
+            
+            modal.classList.remove('invisible', 'opacity-0');
+            setTimeout(() => {
+                modalContent.classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('invisible', 'opacity-0');
+            }, 300);
+        }
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body></html>

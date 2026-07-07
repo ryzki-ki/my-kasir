@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Precision Retail - Riwayat Transaksi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bec8cd",
+                    "surface-tint": "#006781",
+                    "on-background": "#191c1e",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#4cd7f6",
+                    "on-surface-variant": "#3f484c",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary": "#005b6b",
+                    "on-primary-fixed": "#001f29",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#caf3ff",
+                    "on-secondary-fixed": "#001f29",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "secondary-fixed": "#baeaff",
+                    "secondary-fixed-dim": "#91cfea",
+                    "on-tertiary-fixed-variant": "#004e5c",
+                    "on-tertiary-fixed": "#001f26",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#a5e3fe",
+                    "inverse-surface": "#2d3133",
+                    "tertiary-container": "#007589",
+                    "on-secondary-container": "#22667e",
+                    "primary": "#005a71",
+                    "primary-fixed-dim": "#81d1f0",
+                    "background": "#f7f9fb",
+                    "secondary": "#21667d",
+                    "surface": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed-variant": "#004d62",
+                    "tertiary-fixed": "#acedff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "outline": "#6f787d",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#d3f1ff",
+                    "primary-container": "#0e7490",
+                    "inverse-on-surface": "#eff1f3",
+                    "primary-fixed": "#b9eaff",
+                    "inverse-primary": "#81d1f0",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#004d62"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "md": "16px",
+                    "touch-target": "48px",
+                    "xs": "4px",
+                    "sidebar-width": "380px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "numpad": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "price-display": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "numpad": ["24px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "price-display": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .receipt-paper {
+            background-image: radial-gradient(#e0e3e5 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top AppBar (from JSON Shared Components) -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline docked full-width top-0 sticky z-40 transition-shadow duration-300" id="top-bar">
+<div class="flex items-center justify-between px-lg h-touch-target w-full">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="storefront">storefront</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Riwayat Transaksi</h1>
+</div>
+<button class="hover:bg-surface-container-high transition-colors p-sm rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Transaction History List -->
+<main class="flex-1 overflow-y-auto px-md py-lg mb-20">
+<div class="max-w-xl mx-auto space-y-md">
+<!-- Date Divider -->
+<div class="flex items-center gap-md py-sm">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-sm py-xs rounded">HARI INI</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Transaction Cards -->
+<div class="space-y-md" id="transaction-list">
+<!-- Card 1 -->
+<button class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-xs hover:bg-surface-container-low transition-all active:scale-95 duration-200 shadow-sm" onclick="openReceipt('TXN-88210', '14 Oct 2023, 14:20', 'Rp 145.000', [{'name': 'Espresso Blend', 'qty': 2, 'price': 'Rp 70.000'}, {'name': 'Pastry Box', 'qty': 1, 'price': 'Rp 75.000'}])">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">TXN-88210</p>
+<p class="font-body-md text-body-md font-semibold">Rp 145.000</p>
+</div>
+<div class="bg-secondary-container/20 text-secondary px-sm py-xs rounded text-[12px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            SUCCESS
+                        </div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+                            14 Oct 2023, 14:20
+                        </span>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+<!-- Card 2 -->
+<button class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-xs hover:bg-surface-container-low transition-all active:scale-95 duration-200 shadow-sm" onclick="openReceipt('TXN-88209', '14 Oct 2023, 12:45', 'Rp 32.000', [{'name': 'Latte Regular', 'qty': 1, 'price': 'Rp 32.000'}])">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">TXN-88209</p>
+<p class="font-body-md text-body-md font-semibold">Rp 32.000</p>
+</div>
+<div class="bg-secondary-container/20 text-secondary px-sm py-xs rounded text-[12px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            SUCCESS
+                        </div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+                            14 Oct 2023, 12:45
+                        </span>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+<!-- Date Divider -->
+<div class="flex items-center gap-md py-sm">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-sm py-xs rounded">KEMARIN</span>
+<div class="h-[1px] flex-1 bg-outline-variant"></div>
+</div>
+<!-- Card 3 -->
+<button class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-xs hover:bg-surface-container-low transition-all active:scale-95 duration-200 shadow-sm" onclick="openReceipt('TXN-88200', '13 Oct 2023, 18:10', 'Rp 210.000', [{'name': 'Coffee Bean 1kg', 'qty': 1, 'price': 'Rp 180.000'}, {'name': 'Filter Paper', 'qty': 1, 'price': 'Rp 30.000'}])">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">TXN-88200</p>
+<p class="font-body-md text-body-md font-semibold">Rp 210.000</p>
+</div>
+<div class="bg-secondary-container/20 text-secondary px-sm py-xs rounded text-[12px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            SUCCESS
+                        </div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<span class="text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+                            13 Oct 2023, 18:10
+                        </span>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (from JSON Shared Components) -->
+<nav class="bg-surface-container dark:bg-surface-container-low border-t border-outline-variant dark:border-outline fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-md shadow-lg">
+<!-- Cashier -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-md text-label-md">Cashier</span>
+</a>
+<!-- Products -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-md py-xs hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<!-- History (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-md py-xs active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-md text-label-md font-bold">History</span>
+</a>
+</nav>
+<!-- Receipt Modal Overlay -->
+<div class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-lg" id="receipt-modal">
+<div class="bg-white w-full max-w-sm rounded-xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300" id="receipt-content">
+<div class="p-md bg-primary text-on-primary flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm">Receipt</span>
+<button class="p-xs hover:bg-white/10 rounded-full" onclick="closeReceipt()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-lg receipt-paper">
+<div class="text-center mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Precision Retail</h2>
+<p class="text-body-sm text-on-surface-variant" id="receipt-date">Oct 14, 2023</p>
+<p class="text-label-md font-label-md text-outline" id="receipt-id">#TXN-88210</p>
+</div>
+<div class="border-y border-dashed border-outline-variant py-md mb-md space-y-sm" id="receipt-items">
+<!-- Itemized list will be injected here -->
+</div>
+<div class="flex justify-between items-center mb-md">
+<span class="text-body-md font-bold">TOTAL</span>
+<span class="text-headline-sm text-headline-sm font-bold text-primary" id="receipt-total">Rp 145.000</span>
+</div>
+<div class="flex flex-col items-center gap-md mt-xl">
+<div class="w-full h-12 bg-surface-container rounded-lg flex items-center justify-center border-2 border-outline-variant border-dashed">
+<span class="material-symbols-outlined mr-sm" data-icon="qr_code_2">qr_code_2</span>
+<span class="font-label-md text-label-md">SCAN FOR E-RECEIPT</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-md rounded-lg font-bold hover:opacity-90 active:scale-95 transition-all">
+                        PRINT RECEIPT
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        function openReceipt(id, date, total, items) {
+            const modal = document.getElementById('receipt-modal');
+            const content = document.getElementById('receipt-content');
+            const itemsContainer = document.getElementById('receipt-items');
+            
+            document.getElementById('receipt-id').textContent = '#' + id;
+            document.getElementById('receipt-date').textContent = date;
+            document.getElementById('receipt-total').textContent = total;
+            
+            itemsContainer.innerHTML = '';
+            items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between items-center text-body-md';
+                row.innerHTML = `
+                    <div class="flex flex-col">
+                        <span class="font-semibold">${item.name}</span>
+                        <span class="text-body-sm text-on-surface-variant">x${item.qty}</span>
+                    </div>
+                    <span class="font-label-md text-label-md">${item.price}</span>
+                `;
+                itemsContainer.appendChild(row);
+            });
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeReceipt() {
+            const modal = document.getElementById('receipt-modal');
+            const content = document.getElementById('receipt-content');
+            
+            modal.classList.remove('opacity-100');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('top-bar');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
